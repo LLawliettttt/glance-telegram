@@ -1,5 +1,8 @@
 // Generate public/icon.png — a 24x24 greyscale "G" for Glance.
 // Pure Node (zlib + a hand-rolled CRC32): no image dependencies.
+// Background is 244 (#F4F4F4), the Even Hub paper color: the portal
+// requires pixel 0,0 to be #F4F4F4 at full opacity (or fully
+// transparent), and the icon must have no anti-aliasing (hard edges only).
 import fs from 'node:fs'
 import zlib from 'node:zlib'
 
@@ -46,7 +49,7 @@ for (let y = 0; y < SIZE; y++) {
   raw.push(0) // filter: none
   const row = ART[y - topPad] ?? ''
   for (let x = 0; x < SIZE; x++) {
-    raw.push(row[x] === '#' ? 0 : 255)
+    raw.push(row[x] === '#' ? 0 : 244)
   }
 }
 const ihdr = Buffer.alloc(13)
