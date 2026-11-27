@@ -1,0 +1,1 @@
+{"edition":"202601","entrypoint":"index.html","min_sdk_version":"0.0.16","name":"Glance Telegram","package_id":"com.ilhamsyidiq.glance","permissions":[{"desc":"Reach the Telegram Bot API (api.telegram.org) to fetch unread messages and send quick replies.","name":"network","whitelist":["https://api.telegram.org"]}],"supported_languages":["en"],"version":"0.1.0"}
